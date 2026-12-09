@@ -24,3 +24,4 @@ test:
 	./gitriage.sh --dir . --format json  > /dev/null
 	./gitriage.sh --dir . --format csv   > /dev/null
 	./gitriage.sh --dir . --format markdown > /dev/null
+	bash tests/csv-escaping.sh
