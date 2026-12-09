@@ -349,7 +349,11 @@ write_csv_report() {
     hours=${AUTHOR_HOURS[$author]}
     pay_low=$((hours * RATE))
     share=$(awk -v n="$net" -v tn="$TOTAL_NET" -v c="$commits" -v tc="$TOTAL_COMMITS" -v f="$files" -v tf="$TOTAL_FILES" 'BEGIN { ns=(tn>0)?n/tn:0; cs=(tc>0)?c/tc:0; fs=(tf>0)?f/tf:0; printf "%.1f", (0.5*ns+0.3*cs+0.2*fs)*100 }')
-    echo "\"$author\",${AUTHOR_COMMITS[$author]},${AUTHOR_ADD[$author]},${AUTHOR_DEL[$author]},$net,${AUTHOR_FILES[$author]},$days,${AUTHOR_FIRST[$author]},${AUTHOR_LAST[$author]},$share,$hours,$pay_low,${AUTHOR_PRS[$author]},${AUTHOR_REVERTS[$author]},\"$CURRENCY\""
+    # Quote text fields for CSV, preserving literal quotes inside them.
+    printf '"%s",%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,%s,"%s"\n' \
+      "${author//\"/\"\"}" "$commits" "${AUTHOR_ADD[$author]}" "${AUTHOR_DEL[$author]}" \
+      "$net" "$files" "$days" "${AUTHOR_FIRST[$author]}" "${AUTHOR_LAST[$author]}" \
+      "$share" "$hours" "$pay_low" "${AUTHOR_PRS[$author]}" "${AUTHOR_REVERTS[$author]}" "${CURRENCY//\"/\"\"}"
   done <<< "$SORTED_AUTHORS"
 }
 
